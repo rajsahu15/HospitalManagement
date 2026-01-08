@@ -1,0 +1,46 @@
+package com.admin.Servlet;
+
+import java.io.IOException;
+
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import com.entity.User;
+
+@WebServlet("/adminLogin")
+public class adminLogin extends HttpServlet {
+
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		try {
+			String email = req.getParameter("email");
+			String password = req.getParameter("password");
+
+			if ("admin@gmail.com".equals(email) && "admin".equals(password)) {
+				HttpSession session = req.getSession();
+				session.setAttribute("user", "user");
+				RequestDispatcher rd = req.getRequestDispatcher("Admin/index.jsp");
+
+				rd.forward(req, resp);
+
+			} else {
+				RequestDispatcher rd = req.getRequestDispatcher("adminLogin.jsp");
+				req.setAttribute("msg", "Incorrect User and Password");
+
+				rd.forward(req, resp);
+
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		super.doPost(req, resp);
+	}
+
+}
